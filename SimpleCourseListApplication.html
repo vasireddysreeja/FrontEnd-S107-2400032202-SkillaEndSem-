@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Course List Application</title>
+</head>
+<body>
+
+<h3>Course List (Drag to Rearrange)</h3>
+
+<ul id="courseList">
+  <li draggable="true">Mathematics</li>
+  <li draggable="true">DBMS</li>
+  <li draggable="true">Java Programming</li>
+  <li draggable="true">Python</li>
+  <li draggable="true">Operating Systems</li>
+</ul>
+
+<p id="result"></p>
+
+<script>
+let draggedItem;
+
+document.addEventListener("dragstart", function(e) {
+    draggedItem = e.target;
+});
+
+document.addEventListener("dragover", function(e) {
+    e.preventDefault();
+});
+
+document.addEventListener("drop", function(e) {
+    e.preventDefault();
+    if (e.target.tagName === "LI") {
+        e.target.parentNode.insertBefore(draggedItem, e.target);
+        showUpdatedOrder();
+    }
+});
+
+function showUpdatedOrder() {
+    let items = document.querySelectorAll("#courseList li");
+    let order = [];
+    items.forEach(item => order.push(item.textContent));
+    document.getElementById("result").innerHTML = 
+        "Updated Order: " + order.join(", ");
+}
+</script>
+
+</body>
+</html>
